@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090709">
+<meta name="description" content="Линия души — пространство общения, поддержки и людей, которых объединяет одна душа.">
+<title>Линия души — пространство своих</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#090709;
+  --panel:#120d11;
+  --panel2:#1b1118;
+  --red:#b52d45;
+  --red-light:#ed536b;
+  --text:#f2e9eb;
+  --muted:#a18d94;
+  --line:rgba(207,85,111,.17);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 75% 5%,rgba(133,25,48,.17),transparent 38%),
+    radial-gradient(ellipse at 5% 55%,rgba(91,22,44,.12),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:Manrope,sans-serif;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:5;
+  opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+header{
+  position:fixed;top:0;left:0;right:0;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:19px 7%;
+  background:rgba(9,7,9,.78);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.logo{font-family:"Cormorant Garamond",serif;font-size:25px;letter-spacing:3px}
+.logo span{color:var(--red-light)}
+nav{display:flex;gap:27px}
+nav a{font-size:11px;letter-spacing:1.5px;color:var(--muted);transition:.25s}
+nav a:hover{color:var(--red-light)}
+.menu{display:none;background:none;border:0;color:white;font-size:24px}
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:130px 10% 90px;position:relative;
+}
+.hero:after{
+  content:"";position:absolute;right:8%;top:19%;width:310px;height:430px;
+  border:1px solid rgba(201,55,83,.2);transform:rotate(12deg);
+  box-shadow:0 0 90px rgba(153,26,54,.12),inset 0 0 70px rgba(153,26,54,.08);
+  border-radius:48% 48% 8px 8px;pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:720px}
+.eyebrow{color:var(--red-light);font-size:10px;letter-spacing:5px;text-transform:uppercase;margin-bottom:27px}
+h1{
+  font-family:"Cormorant Garamond",serif;font-weight:500;
+  font-size:clamp(64px,10vw,125px);line-height:.86;letter-spacing:-3px;
+}
+h1 span{display:block;color:var(--red-light);font-style:italic;margin-left:9%}
+.hero p{max-width:430px;color:var(--muted);font-size:14px;line-height:2;margin:35px 0}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:14px 23px;border:1px solid var(--line);
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  transition:.3s;cursor:pointer;background:transparent;color:var(--text)
+}
+.btn.primary{background:linear-gradient(120deg,#8e1e37,#c23a54);border-color:transparent}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 35px rgba(175,36,66,.2)}
+section{padding:105px 10%;position:relative}
+.section-head{margin-bottom:42px}
+.kicker{font-size:10px;letter-spacing:4px;color:var(--red-light);text-transform:uppercase}
+h2{font:500 clamp(38px,6vw,65px) "Cormorant Garamond",serif;margin-top:12px}
+.section-desc{color:var(--muted);font-size:13px;line-height:1.9;max-width:510px;margin-top:12px}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.panel{
+  background:linear-gradient(145deg,rgba(37,20,29,.8),rgba(15,11,15,.8));
+  border:1px solid var(--line);padding:32px;position:relative;overflow:hidden;
+  transition:.35s;
+}
+.panel:hover{border-color:rgba(237,83,107,.45);transform:translateY(-4px)}
+.panel h3{font:500 29px "Cormorant Garamond",serif;margin-bottom:12px}
+.panel p{font-size:12px;line-height:2;color:var(--muted)}
+.symbol{font-size:25px;color:var(--red-light);margin-bottom:23px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.stat{border-top:1px solid var(--line);padding-top:17px}
+.stat strong{display:block;font:500 35px "Cormorant Garamond",serif;color:var(--red-light)}
+.stat span{font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.member{min-height:210px;display:flex;flex-direction:column;justify-content:flex-end}
+.member .number{font:italic 48px "Cormorant Garamond",serif;color:rgba(237,83,107,.45);margin-bottom:auto}
+.member h3{margin:0 0 5px}
+.member small{font-size:10px;letter-spacing:1.5px;color:var(--red-light);text-transform:uppercase}
+.member p{margin-top:12px}
+.quote{
+  text-align:center;padding:100px 10%;
+  background:linear-gradient(90deg,transparent,rgba(117,24,46,.13),transparent);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)
+}
+.quote blockquote{font:italic 36px "Cormorant Garamond",serif;max-width:750px;margin:auto;line-height:1.35}
+.quote span{display:block;color:var(--red-light);font-size:10px;letter-spacing:3px;margin-top:25px}
+footer{padding:35px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:10px;letter-spacing:1px}
+footer b{color:var(--red-light);font-weight:500}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:760px){
+  header{padding:16px 6%}
+  nav{
+    display:none;position:absolute;top:66px;left:0;right:0;
+    padding:25px;background:rgba(12,8,11,.97);
+    border-bottom:1px solid var(--line);flex-direction:column;gap:22px
+  }
+  nav.open{display:flex}
+  .menu{display:block}
+  .hero{padding:140px 7% 90px;min-height:90vh}
+  .hero:after{width:160px;height:260px;right:2%;top:28%;opacity:.55}
+  section{padding:75px 7%}
+  .about-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .member{min-height:175px}
+  .quote{padding:75px 7%}
+  .quote blockquote{font-size:29px}
+  .stats{gap:8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">ЛИНИЯ <span>ДУШИ</span></a>
+  <nav id="nav">
+    <a href="#about">О ПРОЕКТЕ</a>
+    <a href="#team">КОМАНДА</a>
+    <a href="#join">ВСТУПИТЬ</a>
+    <a href="#rules">ПРАВИЛА</a>
+  </nav>
+  <button class="menu" id="menu" aria-label="Открыть меню">☰</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content reveal">
+    <div class="eyebrow">пространство, где тебя услышат</div>
+    <h1>Линия <span>души.</span></h1>
+    <p>Здесь незнакомые люди становятся частью одной истории. Место для общения, поддержки и тех, кто ищет не просто переписку, а настоящее присутствие.</p>
+    <div class="actions">
+      <a class="btn primary" href="#about">Исследовать проект</a>
+      <a class="btn" href="#team">Наша команда</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head reveal">
+    <div class="kicker">01 / о нас</div>
+    <h2>Больше, чем просто проект</h2>
+    <p class="section-desc">«Линия души» — сообщество, в котором важны уважение, внимание и возможность быть услышанным.</p>
+  </div>
+  <div class="about-grid">
+    <article class="panel reveal">
+      <div class="symbol">✦</div>
+      <h3>Одна линия. Разные истории.</h3>
+      <p>У каждого свой характер, свой путь и своя история. Мы создаём пространство, где можно общаться, находить единомышленников и поддерживать друг друга.</p>
+    </article>
+    <article class="panel reveal">
+      <div class="symbol">☾</div>
+      <h3>Наши направления</h3>
+      <p><b>Общение</b> — знакомства, разговоры и новые связи.<br><br><b>Поддержка</b> — внимательное отношение и помощь участникам сообщества.</p>
+    </article>
+  </div>
+</section>
+
+<section id="team">
+  <div class="section-head reveal">
+    <div class="kicker">02 / люди проекта</div>
+    <h2>Наша команда</h2>
+    <p class="section-desc">За каждым разделом стоят люди. Здесь появится состав руководства, администраторов и участников отделов.</p>
+  </div>
+  <div class="cards">
+    <article class="panel member reveal">
+      <div class="number">01</div><small>Руководство</small><h3>#ксэйк</h3>
+      <p>Владелец проекта</p>
+    </article>
+    <article class="panel member reveal">
+      <div class="number">02</div><small>Отдел общения</small><h3>#кошечка</h3>
+      <p>Участник команды</p>
+    </article>
+    <article class="panel member reveal">
+      <div class="number">03</div><small>Поддержка</small><h3>Скоро</h3>
+      <p>Здесь появятся участники отдела</p>
+    </article>
+  </div>
+</section>
+
+<div class="quote reveal">
+  <blockquote>«У каждого своя роль, но всех объединяет одна душа».</blockquote>
+  <span>ЛИНИЯ ДУШИ</span>
+</div>
+
+<section id="join">
+  <div class="section-head reveal">
+    <div class="kicker">03 / присоединиться</div>
+    <h2>Твоя история может начаться здесь</h2>
+    <p class="section-desc">Мы постепенно подготовим онлайн-анкету для желающих присоединиться к команде. Пока можно перейти в наш Telegram.</p>
+  </div>
+  <div class="panel reveal">
+    <div class="symbol">✧</div>
+    <h3>Стань частью линии</h3>
+    <p>Следи за новостями проекта и объявлениями о наборе.</p>
+    <div class="actions" style="margin-top:25px">
+      <a class="btn primary" href="https://t.me/liniya_dushi" target="_blank" rel="noopener">Открыть Telegram</a>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="section-head reveal">
+    <div class="kicker">04 / основа сообщества</div>
+    <h2>Правила и уважение</h2>
+    <p class="section-desc">Уважай границы других участников. Не допускай травли, оскорблений и публикации чужих личных данных. Сохраняй спокойствие в общении и обращайся к администрации, если нужна помощь.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 <b>ЛИНИЯ ДУШИ</b></span>
+  <span>ОДНА ЛИНИЯ. РАЗНЫЕ ИСТОРИИ.</span>
+  <a href="https://t.me/liniya_dushi" target="_blank" rel="noopener">TELEGRAM ↗</a>
+</footer>
+
+<script>
+const menu=document.getElementById('menu');
+const nav=document.getElementById('nav');
+menu.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
